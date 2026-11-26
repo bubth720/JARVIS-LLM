@@ -1,0 +1,58 @@
+name: FINAL-02 fair 0.6B vs 1.7B study (identical parameters; Linux host CI only — NOT Android, NOT a phone)
+# Same engine, same sealed A02 loader, same instruction, same 44 French scenarios, same context (768), threads (1) and
+# output ceiling (96 = the native cap of the 0.6B class), so the only variable is the model. Weights are verified
+# against the authorization manifests and Hugging Face LFS metadata; nothing is committed or bundled.
+on:
+  push:
+    branches: [ccr-e05fe51e-ycqubx]
+    paths: ['.github/workflows/final02-fair-study.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: final02-fair-study-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  study:
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: fair-0.6b-ctx768-1t-c96-ATHENA, manifest: a02/models/qwen3-0.6b-q4km.json, small: 'true', instruction: ATHENA}
+          - {label: fair-1.7b-ctx768-1t-c96-ATHENA, manifest: a02/models/qwen3-1.7b-q4km.json, small: 'false', instruction: ATHENA}
+          - {label: fair-0.6b-ctx768-1t-c96-PRODUCTION, manifest: a02/models/qwen3-0.6b-q4km.json, small: 'true', instruction: PRODUCTION}
+          - {label: fair-1.7b-ctx768-1t-c96-PRODUCTION, manifest: a02/models/qwen3-1.7b-q4km.json, small: 'false', instruction: PRODUCTION}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with: {fetch-depth: 0, persist-credentials: false}  # the preservation guards read history
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - name: Historical preservation guards (unchanged, successor mode)
+        run: |
+          python3 tools/check-preservation-003e.py
+          python3 tools/check-preservation-003f.py
+          python3 tools/check-preservation-f3a.py --successor-r02
+          python3 tools/check-f3b-successor-r02.py
+      - name: Study run (sealed A02 load; 44 scenarios; 20 sessions; snapshot tests incl. cancellation)
+        run: |
+          mkdir -p build
+          python3 a02/tests/study_m55b.py --manifest ${{ matrix.manifest }} --label ${{ matrix.label }} --small ${{ matrix.small }} \
+            --ctx 768 --threads 1 --ceiling 96 --instruction ${{ matrix.instruction }} \
+            --benches a02/tests/bench/fr-bench-30.json,a02/tests/bench/fr-conv-01.json 2>&1 | tee build/m55b-${{ matrix.label }}.log
+      - name: Score (published keyword checks, p50/p95, memory) — printed in the log
+        if: always()
+        run: |
+          python3 a02/tests/bench_score.py build/m55b-${{ matrix.label }}.json | tee build/m55b-${{ matrix.label }}-score.md
+          python3 -c "import json;e=json.load(open('build/m55b-${{ matrix.label }}.json'));print('PASSED', len(e['passed']), e['passed']);print('MEMORY', json.dumps(e['memory']))"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: final02-${{ matrix.label }}
+          path: build/m55b-*
+          retention-days: 30
