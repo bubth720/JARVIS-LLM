@@ -1,6 +1,6 @@
 # Matrice CORE 004B ↔ LLM 003D — sources lues, mapping partiel testé
 
-CORE `mission-004b-inference-contract` est apparue pendant cette mission. Révision lue **07cd282603205d57f3d2ded1b14d5d95e68989e2**, dépôt `bubth720/JAVIS-Local-v2`, sans checkout/modification du dépôt. InferenceContract, InferenceController, LocalLanguageModel, PromptBuilder, début des tests du contrôleur et les trois documents 004B ont été relus. URL/hashes dans [SOURCES.json](SOURCES.json). La question initiale de localisation 004B est ainsi résolue.
+CORE `mission-004b-inference-contract` est apparue pendant cette mission. Révision lue **07cd282603205d57f3d2ded1b14d5d95e68989e2**, dépôt `bubth720/JAVIS-Local-v2`, sans checkout/modification du dépôt. InferenceContract, InferenceController, LocalLanguageModel, PromptBuilder, début des tests du contrôleur et les trois documents 004B ont été relus. URL/hashes dans [SOURCES.json](../SOURCES.json). La question initiale de localisation 004B est ainsi résolue.
 
 **Mapping des champs texte synthétiques testé ; compatibilité complète et parité native non démontrées.** Les 174 tests mentionnés dans VALIDATION CORE sont un rapport versionné lu, pas des tests réexécutés par cette mission LLM. Aucun code CORE importé ou moteur copié.
 

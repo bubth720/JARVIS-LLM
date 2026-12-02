@@ -12,7 +12,7 @@ O1/O2-P2/O4 sont appliquées dans ce périmètre autorisé. O3/identités/transp
 - [Contrat P2 typé/versionné](CONTRAT-P2.md) : validation fermée, UTF-8/octets/rôles, système distinct, autorisation par défaut refusée, documents non fiables, mapping Qwen sémantique, budget tokens complet sans troncature.
 - [États, erreurs et cycle de vie](CYCLE-DE-VIE.md) : arrêt demandé/fin réelle/nettoyage/déchargement distincts, retard et replays refusés, baux retenus sur erreur, preuve future requise.
 - [Matrice CORE004B ↔ LLM003D](COMPATIBILITE-CORE-004B.md) : CORE004B `07cd282` lu ; projection texte sans contexte/sources implémentée et testée. Versions/IDs, budget, contexte aplati, erreurs et fin/libération ont des divergences explicites, aucune compatibilité complète déclarée.
-- [Adaptations natives à autoriser séparément](ADAPTATIONS-NATIVES.md) et [sources UNIFIED lues](SOURCES.json).
+- [Adaptations natives à autoriser séparément](ADAPTATIONS-NATIVES.md) et [sources UNIFIED lues](../SOURCES.json).
 
 ## Ce qui est implémenté / ce qui ne l'est pas
 
