@@ -1,6 +1,6 @@
 # Contrat local P2 — Mission LLM 003D
 
-**Version locale `jarvis.llm.p2/1.0`, testable, inactive dans le parcours Android.** Ce n'est ni le contrat UNIFIED 1.0.0, ni un protocole IPC, ni un contrat partagé modifié. Sources : [D4-02 épinglé](SOURCES.json). O1, O2/P2 et O4 sont autorisées par la présente demande utilisateur, même si les documents D4-02 antérieurs les décrivent encore comme propositions. Aucun accord O3/transport, activation native ou installation n'est déduit.
+**Version locale `jarvis.llm.p2/1.0`, testable, inactive dans le parcours Android.** Ce n'est ni le contrat UNIFIED 1.0.0, ni un protocole IPC, ni un contrat partagé modifié. Sources : [D4-02 épinglé](../SOURCES.json). O1, O2/P2 et O4 sont autorisées par la présente demande utilisateur, même si les documents D4-02 antérieurs les décrivent encore comme propositions. Aucun accord O3/transport, activation native ou installation n'est déduit.
 
 ## Séparation des contenus et autorité
 
